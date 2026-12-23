@@ -1,3 +1,7 @@
+disclaimer 1.12 - 2026.12.23
+===========================================================
+* [fix] Style sheets, scripts and favicon served by plugins are no longer replaced by the disclaimer page
+
 disclaimer 1.11 - 2026.12.23
 ===========================================================
 * [fix] "I agree" leads to the requested page, default output link is Dotclear site (#3)
