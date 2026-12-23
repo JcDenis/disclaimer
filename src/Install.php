@@ -41,7 +41,7 @@ class Install
             [
                 'disclaimer_redir',
                 'Redirection if disclaimer is refused',
-                'https://www.google.fr',
+                '',
                 'string',
             ],
             [

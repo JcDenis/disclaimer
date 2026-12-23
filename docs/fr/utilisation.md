@@ -64,7 +64,7 @@ Les balises disponibles sont :
 
 * `{{tpl:DisclaimerTitle}}` : le titre ;
 * `{{tpl:DisclaimerText}}` : le texte ;
-* `{{tpl:DisclaimerFormURL}}` : l'adresse du formulaire.
+* `{{tpl:DisclaimerFormURL}}` : l'adresse du formulaire, celle de la page demandée.
 
 Le style se règle dans le fichier `disclaimer.css`, chargé dans l'en-tête des pages.
 
