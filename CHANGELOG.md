@@ -1,3 +1,8 @@
+disclaimer 1.11 - 2026.12.23
+===========================================================
+* [fix] "I agree" leads to the requested page, default output link is Dotclear site (#3)
+* [refactor] Apply Rector suggestions
+
 disclaimer 1.10 - 2026.11.15
 ===========================================================
 * [fix] Bypass from second page, excluded feeds and pings, bots detection, form URL, redirection URL, save errors
