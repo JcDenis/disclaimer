@@ -91,6 +91,9 @@ celles de l'API du plugin _ApiServer_ (utilisée par DotclearWatch,
 daContribute, ClaudetteMcp…) : leurs clients ne peuvent pas accepter
 l'avertissement.
 
+C'est aussi le cas des fichiers servis par les plugins (feuilles de style,
+scripts, images, favicon), dont la page d'avertissement a besoin.
+
 Un plugin peut exclure ses propres types d'URL avec le behavior
 `disclaimerExcludedUrlTypes`, qui reçoit la liste (ArrayObject) des types
 exclus :

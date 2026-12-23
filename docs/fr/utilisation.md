@@ -72,6 +72,7 @@ Le style se règle dans le fichier `disclaimer.css`, chargé dans l'en-tête des
 
 * Tant que le visiteur n'a pas cliqué sur « J'accepte », chaque page du blog affiche l'avertissement.
 * Les flux (Atom, RSS), les rétroliens, les webmentions, XML-RPC et l'API du plugin _ApiServer_ ne sont pas bloqués : les lecteurs de flux et les autres blogs y accèdent normalement. Un autre plugin peut ajouter d'autres exceptions.
+* Les feuilles de style, les scripts et les images servis par les plugins (`epc.css`, `noodles.js`, `favicon.png`…) ne sont pas bloqués non plus : la page d'avertissement en a besoin pour s'afficher correctement.
 * Les autres adresses du blog, dont le fichier `robots.txt`, renvoient la page d'avertissement aux visiteurs qui ne sont pas des robots reconnus.
 * La reconnaissance des robots se fait sur des morceaux de mots : un navigateur dont l'identifiant contient « find », « Fast » ou « Index » passe aussi sans avertissement. Les mots courts de la liste par défaut (« bot », « search », « find ») sont les plus larges.
 * Le refus envoie le visiteur vers le lien de sortie sans message. Pensez à mettre une page d'accueil claire à cette adresse.

@@ -28,9 +28,27 @@ class UrlHandler
     public const EXCLUDED_URL_TYPES = [
         'ApiServer',
         'feed',
+        'noodles_file',
+        'simplyFavicon',
         'trackback',
         'webmention',
         'xmlrpc',
+    ];
+
+    /**
+     * Extensions of the files served by plugins through an URL type (style sheets, scripts, images).
+     *
+     * @var     array<int, string>  ASSETS_EXTENSIONS
+     */
+    public const ASSETS_EXTENSIONS = [
+        'css',
+        'gif',
+        'ico',
+        'jpg',
+        'js',
+        'png',
+        'svg',
+        'webp',
     ];
 
     /**
@@ -107,7 +125,7 @@ class UrlHandler
         # Excluded URL types (API, …) are served as usual
         $excluded_types = new ArrayObject(self::EXCLUDED_URL_TYPES);
         App::behavior()->callBehavior('disclaimerExcludedUrlTypes', $excluded_types);
-        if (in_array($type, $excluded_types->getArrayCopy(), true)) {
+        if (in_array($type, $excluded_types->getArrayCopy(), true) || self::isAssetType($type)) {
             return;
         }
 
@@ -136,5 +154,18 @@ class UrlHandler
             App::url()::serveDocument('disclaimer.html', 'text/html', false);
             exit;
         }
+    }
+
+    /**
+     * Check if an URL type serves a file (epc.css, noodles.js, ...) used by pages, disclaimer page included.
+     *
+     * Only the registered URL of the type is checked, never the requested one:
+     * an entry with an URL like "post/something.css" must stay behind the disclaimer.
+     *
+     * @param  string $type The URL type
+     */
+    private static function isAssetType(string $type): bool
+    {
+        return in_array(strtolower(pathinfo(App::url()->getBase($type), PATHINFO_EXTENSION)), self::ASSETS_EXTENSIONS, true);
     }
 }
