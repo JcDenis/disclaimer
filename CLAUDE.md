@@ -30,6 +30,7 @@ Required Dotclear and PHP versions: see `_define.php`.
 ## Pitfalls
 
 * The disclaimer blocks public pages until the visitor agrees. URL types in `UrlHandler::EXCLUDED_URL_TYPES` (ApiServer, so the ClaudetteMcp connector) and those added with the behavior `disclaimerExcludedUrlTypes` must stay served as usual: blocking them broke the connector before 1.9.
+* URL types serving files (`UrlHandler::isAssetType()`: style sheets, scripts, images) are not blocked either. The check is done on the registered URL of the type, never on the requested one: an entry with an URL like `post/something.css` would bypass the disclaimer.
 
 ## Testing
 
